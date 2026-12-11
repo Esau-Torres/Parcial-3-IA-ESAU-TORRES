@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Panel de ingresos y alertas de seguridad de CineIstmo para octubre y noviembre de 2026.">
+  <title>Panel de CineIstmo</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <a class="salto" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="contenedor cabecera__interior">
+      <div>
+        <p class="sobrelinea">CineIstmo · Gerencia</p>
+        <h1>Panel de CineIstmo</h1>
+        <p class="cabecera__periodo" id="periodo">Octubre y noviembre de 2026</p>
+      </div>
+      <div class="cabecera__sello">
+        <span class="sello">Datos locales</span>
+        <span class="sello sello--suave">Solo lectura</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="contenedor" id="contenido">
+    <section class="seccion" aria-labelledby="titulo-resumen">
+      <div class="seccion__titulo">
+        <div>
+          <p class="sobrelinea">Vista general</p>
+          <h2 id="titulo-resumen">Resumen de ingresos</h2>
+        </div>
+        <p class="seccion__nota">Montos en dólares estadounidenses (USD).</p>
+      </div>
+      <div class="tarjetas" id="tarjetas-resumen"></div>
+      <p class="nota-dato" id="nota-anuladas"></p>
+      <p class="fuente">Fuente: <code>Taquilla.total</code> con <code>estado = Completada</code> y <code>Dulceria.total</code> validada contra <code>Taquilla.id_venta</code>. Se suman ambas hojas por separado para no contar dos veces la taquilla.</p>
+    </section>
+
+    <section class="seccion" aria-labelledby="titulo-paises">
+      <div class="seccion__titulo seccion__titulo--fila">
+        <div>
+          <p class="sobrelinea">Mercados</p>
+          <h2 id="titulo-paises">Ingresos por país</h2>
+        </div>
+        <div class="filtro">
+          <label for="filtro-pais">Elegir país</label>
+          <select id="filtro-pais"></select>
+        </div>
+      </div>
+
+      <div class="pais__detalle" id="detalle-pais" hidden></div>
+
+      <div class="paises__disposicion">
+        <div class="grafico" id="grafico-paises" aria-label="Ingreso total por país"></div>
+        <div class="tabla-caja">
+          <table>
+            <caption class="visualmente-oculto">Ingresos de taquilla, dulcería y total por país</caption>
+            <thead>
+              <tr>
+                <th scope="col">País</th>
+                <th scope="col" class="num">Taquilla</th>
+                <th scope="col" class="num">Dulcería</th>
+                <th scope="col" class="num">Total</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-paises-cuerpo"></tbody>
+            <tfoot>
+              <tr>
+                <th scope="row">Total general</th>
+                <td class="num" id="total-pais-taquilla"></td>
+                <td class="num" id="total-pais-dulceria"></td>
+                <td class="num" id="total-pais-total"></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+
+      <p class="estado-filtro" id="estado-filtro" aria-live="polite"></p>
+      <p class="fuente">Fuente: <code>Taquilla.pais, total, estado</code> y <code>Dulceria.pais, total, id_venta_relacionada</code>. La dulcería solo se cuenta si la venta de boletos asociada está completada.</p>
+    </section>
+
+    <section class="seccion" aria-labelledby="titulo-peliculas">
+      <div class="seccion__titulo">
+        <div>
+          <p class="sobrelinea">Taquilla</p>
+          <h2 id="titulo-peliculas">Las 5 películas que más ingresaron</h2>
+        </div>
+        <p class="seccion__nota">Solo ventas con estado completado.</p>
+      </div>
+      <div class="tabla-caja">
+        <table>
+          <caption class="visualmente-oculto">Cinco películas con mayor ingreso de taquilla</caption>
+          <thead>
+            <tr>
+              <th scope="col">Puesto</th>
+              <th scope="col">Película</th>
+              <th scope="col" class="num">Ingreso</th>
+              <th scope="col">Participación en taquilla</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-peliculas-cuerpo"></tbody>
+        </table>
+      </div>
+      <p class="fuente">Fuente: suma de <code>Taquilla.total</code> con <code>estado = Completada</code>, agrupada por <code>Taquilla.id_pelicula</code>. Los títulos provienen de <code>Peliculas.titulo</code>. El porcentaje se calcula sobre la taquilla completada del período.</p>
+    </section>
+
+    <section class="seccion seccion--seguridad" aria-labelledby="titulo-seguridad">
+      <div class="seccion__titulo">
+        <div>
+          <p class="sobrelinea">Controles</p>
+          <h2 id="titulo-seguridad">Alertas de seguridad</h2>
+        </div>
+        <p class="seccion__nota">Conteos agregados de los registros locales.</p>
+      </div>
+
+      <div class="alertas__resumen" id="alertas-resumen"></div>
+
+      <h3>Hallazgos por categoría</h3>
+      <div class="categorias" id="alertas-categorias"></div>
+
+      <h3>Hallazgos por tipo</h3>
+      <div class="tabla-caja">
+        <table class="tabla--ancha">
+          <caption class="visualmente-oculto">Detalle de hallazgos de seguridad por tipo</caption>
+          <thead>
+            <tr>
+              <th scope="col">Tipo de hallazgo</th>
+              <th scope="col">Categoría</th>
+              <th scope="col">Gravedad</th>
+              <th scope="col" class="num">Hallazgos</th>
+              <th scope="col" class="num">Casos</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-alertas-cuerpo"></tbody>
+        </table>
+      </div>
+
+      <p class="aviso">No se muestran nombres completos, usuarios, números de tarjeta, referencias de pago ni contraseñas. El detalle con IDs está en <code>reportes/seguridad.md</code>.</p>
+      <p class="fuente">Fuente: <code>Accesos.fecha_hora, usuario, ip, accion, resultado</code>; <code>Empleados.usuario, nivel_acceso, estado, fecha_baja, notas</code>; <code>Taquilla.canal, hora, descuento_pct, estado, id_empleado, metodo_pago</code>; <code>Cines.hora_apertura, hora_cierre</code>. Las cifras se publican solo como conteos agregados.</p>
+    </section>
+
+    <section class="seccion seccion--fuentes" aria-labelledby="titulo-fuentes">
+      <div class="seccion__titulo">
+        <div>
+          <p class="sobrelinea">Trazabilidad</p>
+          <h2 id="titulo-fuentes">Fuentes y notas</h2>
+        </div>
+      </div>
+      <ul class="fuentes" id="fuentes-lista"></ul>
+      <p class="nota-dato">Panel generado el <span id="generado"></span> a partir de <code>datos/CineIstmo_reconstruido.xlsx</code>. Los archivos de datos originales no se modifican.</p>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">CineIstmo · Panel interno de gerencia · Octubre y noviembre de 2026</div>
+  </footer>
+
+  <script src="datos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

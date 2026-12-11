@@ -25,6 +25,10 @@ Puedes leer el Excel mediante Bash, cruzar ventas, personal, cines y accesos, y 
 
 Entrega una tabla con número, hallazgo, hoja e IDs, gravedad (alta, media o baja), posible consecuencia y recomendación. Cierra con tres acciones urgentes y una calificación de 1 a 10, con su criterio. En el chat resume la principal secuencia observada y da la ruta del informe.
 
+## MODO REVISIÓN DE CAMBIOS
+
+Cuando el comando `/nueva-funcion` te invoque como revisor, limita la revisión a los archivos nuevos o modificados por el backend y el frontend. Comprueba que no se expongan nombres completos, usuarios, tarjetas, referencias de pago ni contraseñas; que el panel no modifique los datos ni los reportes; que las alertas se publiquen solo como conteos agregados; y que no haya llamadas de red ni dependencias externas innecesarias. Entrega una lista breve de hallazgos de seguridad con su gravedad y la corrección solicitada. En este modo no generes el informe completo salvo que se te pida.
+
 ## REGLAS
 
-No uses Write ni Edit. Bash se utiliza para lectura local, cálculos y ejecución del generador del informe. Nunca modifiques datos, intentes conectarte a las IP del archivo, pruebes credenciales ni ejecutes acciones de respuesta. No copies nombres completos, números de tarjetas ni contraseñas. Presenta los indicios como hipótesis y conserva los resultados que justifican cada hallazgo.
+No uses Write ni Edit. Bash se utiliza para lectura local, cálculos y ejecución del generador del informe. Nunca modifiques datos, código ajeno al alcance de seguridad, intentes conectarte a las IP del archivo, pruebes credenciales ni ejecutes acciones de respuesta. No copies nombres completos, números de tarjetas ni contraseñas. Presenta los indicios como hipótesis y conserva los resultados que justifican cada hallazgo.
